@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ILLA — Distribution 2.0 · Website Wireframe</title>
+  <meta name="description" content="ILLA is Egypt's tech-driven retail distribution partner — Distribution 2.0, powered by the Distribution Brain." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <!-- Font fallbacks until the licensed Kinetika / Montserrat Arabic
+       files are dropped into fonts/ (see styles.css @font-face) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    document.documentElement.classList.add("js");
+    // default = light; switch to dark only if the visitor chose it before
+    try {
+      if (localStorage.getItem("illa-theme") === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+      }
+    } catch (e) { /* storage unavailable */ }
+  </script>
+</head>
+<body class="is-intro-locked">
+
+  <!-- ==========================================================
+       INTRO LOADER — doors / HUD / progress / skip
+       ========================================================== -->
+  <div class="intro" id="intro" role="dialog" aria-label="Intro loader">
+    <div class="bg-scene intro-bg" aria-hidden="true">
+      <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <path class="contour" d="M-40 150 C 220 118, 460 158, 720 138 S 1220 108, 1480 140"/>
+        <path class="contour" d="M-40 168 C 220 138, 460 176, 720 156 S 1220 126, 1480 158"/>
+        <path class="contour" d="M-40 800 C 240 755, 500 825, 780 788 S 1250 712, 1480 770"/>
+      </svg>
+      <div class="bg-ways bg-ways--1"></div>
+      <div class="bg-ways bg-ways--2"></div>
+    </div>
+
+    <div class="intro-door intro-door--left" aria-hidden="true">
+      <i class="door-hinge door-hinge--tl"></i>
+      <i class="door-hinge door-hinge--bl"></i>
+      <i class="door-rod"></i>
+    </div>
+    <div class="intro-door intro-door--right" aria-hidden="true">
+      <i class="door-hinge door-hinge--tr"></i>
+      <i class="door-hinge door-hinge--br"></i>
+      <i class="door-rod"></i>
+    </div>
+    <div class="intro-seam" aria-hidden="true"></div>
+
+    <div class="intro-stage">
+      <!-- ILLA emblem (from the brand manual), spins slowly -->
+      <img class="intro-mark" src="assets/emblem-red.png" alt="" />
+
+      <div class="intro-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="introProgress">
+        <div class="intro-progress-bar" id="introProgressBar"></div>
+      </div>
+      <div class="intro-meta">
+        <span class="intro-status" id="introStatus">INITIALIZING</span>
+        <span id="introValue">0%</span>
+      </div>
+    </div>
+
+    <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+    <div class="intro-flash" aria-hidden="true"></div>
+  </div>
+
+  <!-- ==========================================================
+       AMBIENT OPS BACKGROUND (fixed, behind the whole page)
+       Left rail only: circuit-brain (decision intelligence) at
+       the top, a route/map spine running down the left edge with
+       waypoints, short branches, and shipment light pulses.
+       No full-screen lines — the rest stays clean.
+       ========================================================== -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-glow"></div>
+    <svg class="bg-contours" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path class="contour" d="M-40 150 C 220 118, 460 158, 720 138 S 1220 108, 1480 140"/>
+      <path class="contour" d="M-40 168 C 220 138, 460 176, 720 156 S 1220 126, 1480 158"/>
+      <path class="contour" d="M760 250 C 980 210, 1220 310, 1480 270"/>
+      <path class="contour" d="M800 320 C 1020 280, 1260 380, 1480 340"/>
+      <path class="contour" d="M-40 745 C 240 700, 480 770, 760 735 S 1240 668, 1480 715"/>
+      <path class="contour" d="M-40 800 C 240 755, 500 825, 780 788 S 1250 712, 1480 770"/>
+      <path class="contour" d="M-40 850 C 260 800, 520 870, 800 835 S 1260 755, 1480 815"/>
+    </svg>
+    <div class="bg-ways bg-ways--1"></div>
+    <div class="bg-ways bg-ways--2"></div>
+    <div class="bg-ways bg-ways--3"></div>
+
+    <svg class="bg-net" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <!-- Route spine (hugs the far-left margin strip) -->
+      <g class="lanes">
+        <path id="rail-spine" class="lane lane--main"
+              d="M40 200 C 26 245, 28 310, 25 380 C 22 450, 30 510, 26 570 C 22 630, 30 690, 26 750 C 21 810, 28 870, 25 905"/>
+      </g>
+
+      <!-- Circuit brain — the decision-intelligence hub (sits in the
+           band between navbar and hero copy, clear of content) -->
+      <g class="brain" transform="translate(10 148) scale(0.53)">
+        <path class="brain-outline" d="M40 98 C24 96 14 84 14 70 C5 64 3 52 9 44 C7 30 19 18 33 16 C41 5 59 3 69 9 C83 1 97 7 103 19 C117 21 125 33 123 45 C131 53 127 67 117 71 C117 83 107 91 95 89 C89 99 75 103 65 97 C57 105 46 104 40 98 Z"/>
+        <g class="brain-traces">
+          <path d="M68 16 V42 L94 54"/>
+          <path d="M68 42 L46 56 V80"/>
+          <path d="M46 56 L26 64"/>
+          <path d="M68 42 L96 34"/>
+          <path d="M68 66 V90"/>
+          <path d="M68 66 L88 74"/>
+        </g>
+        <circle class="brain-node brain-node--core" cx="68" cy="42" r="3.5"/>
+        <circle class="brain-node" cx="94" cy="54" r="2.2"/>
+        <circle class="brain-node" cx="46" cy="80" r="2.2" style="animation-delay:.6s"/>
+        <circle class="brain-node" cx="26" cy="64" r="2.2" style="animation-delay:1.2s"/>
+        <circle class="brain-node" cx="96" cy="34" r="2.2" style="animation-delay:1.8s"/>
+        <circle class="brain-node" cx="68" cy="90" r="2.2" style="animation-delay:2.4s"/>
+        <circle class="brain-node" cx="88" cy="74" r="2.2" style="animation-delay:3s"/>
+      </g>
+
+      <!-- Waypoints on the spine -->
+      <g class="nodes">
+        <circle class="node" cx="26" cy="420" r="3.5"/>
+        <circle class="node" cx="25" cy="560" r="3.5" style="animation-delay:.8s"/>
+      </g>
+
+      <!-- Shipment boxes dropping down the spine (isometric cubes) -->
+      <g class="box box--hero">
+        <path class="face face--top" d="M0 -10 L10 -5 L0 0 L-10 -5 Z"/>
+        <path class="face face--left" d="M-10 -5 L0 0 L0 11 L-10 6 Z"/>
+        <path class="face face--right" d="M10 -5 L0 0 L0 11 L10 6 Z"/>
+        <animateMotion dur="14s" repeatCount="indefinite" rotate="0">
+          <mpath href="#rail-spine"/>
+        </animateMotion>
+      </g>
+      <g class="box box--sm">
+        <path class="face face--top" d="M0 -7 L7 -3.5 L0 0 L-7 -3.5 Z"/>
+        <path class="face face--left" d="M-7 -3.5 L0 0 L0 7.7 L-7 4.2 Z"/>
+        <path class="face face--right" d="M7 -3.5 L0 0 L0 7.7 L7 4.2 Z"/>
+        <animateMotion dur="14s" begin="7s" repeatCount="indefinite" rotate="0">
+          <mpath href="#rail-spine"/>
+        </animateMotion>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==========================================================
+       HEADER — fixed pill navbar
+       ========================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header-inner">
+
+      <a class="brand" href="#hero" data-spy="hero">
+        <!-- Real ILLA logo — theme-aware (white wordmark on dark, black on light) -->
+        <img class="brand-logo brand-logo--dark" src="assets/lockup-dark.png" alt="ILLA" />
+        <img class="brand-logo brand-logo--light" src="assets/lockup-primary.png" alt="ILLA" />
+        <span class="brand-tagline">Trucking Became a Click Away</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <div class="nav-item">
+          <a class="nav-link is-active" href="#hero" data-spy="hero">Item 01</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#problem" data-spy="problem">Item 02</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#product" data-spy="product">Item 03</a>
+        </div>
+        <div class="nav-item" id="dropdownItem">
+          <button class="nav-link" type="button" aria-expanded="false" aria-controls="dropdownMenu">
+            Item 04 <svg class="chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3 L5 7 L9 3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </button>
+          <div class="nav-dropdown" id="dropdownMenu">
+            <a href="#">Sub-item one</a>
+            <a href="#">Sub-item two</a>
+            <a href="#">Sub-item three</a>
+            <a href="#">Sub-item four</a>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#cases" data-spy="cases">Item 05</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#resources" data-spy="resources">Item 06</a>
+        </div>
+        <div class="nav-item">
+          <a class="nav-link" href="#contact" data-spy="contact">Item 07</a>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="Toggle light / dark theme">
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13.5 9.5A6 6 0 0 1 6.5 2.5a6 6 0 1 0 7 7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M13 3l-1.4 1.4M4.4 11.6 3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="btn btn--primary" href="#contact">Primary&nbsp;CTA</a>
+        <button class="nav-toggle" type="button" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <a href="#hero">Item 01</a>
+        <a href="#problem">Item 02</a>
+        <a href="#product">Item 03</a>
+        <a href="#suites">Item 04 — dropdown</a>
+        <a href="#cases">Item 05</a>
+        <a href="#resources">Item 06</a>
+        <a href="#contact">Item 07</a>
+        <a class="btn btn--primary" style="margin-top:.6rem" href="#contact">Primary CTA</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         HERO — two-tone headline + 3D visual slot + logo marquee
+         ========================================================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="hero-eyebrow">Distribution 2.0 — Tech-driven retail distribution</span>
+            <h1 class="hero-title">
+              <span class="line">From factory to shelf.</span>
+              <span class="line line--accent">Powered by the Distribution Brain.</span>
+            </h1>
+            <p class="hero-sub">
+              ILLA is a strategic retail distribution partner for established
+              manufacturers and international brands entering Egypt — we push and
+              sell your products across the market. We don't just move them.
+            </p>
+            <!-- NOTE: the reference site has no CTA in the hero body.
+                 This slot is here if needed; remove the style override in
+                 styles.css (.hero-copy .btn-row) to display it. -->
+            <div class="btn-row">
+              <a class="btn btn--primary" href="#contact">Partner with ILLA</a>
+              <a class="btn btn--ghost" href="#product">Meet the Distribution Brain</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" data-reveal="right">
+            <div class="stack-media">
+              <div class="media-frame media-frame--43" data-tilt>
+                <img src="assets/photos/illa-02-warehouse.jpg" alt="ILLA warehouse operations" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- We are the middle line: Industry → ILLA warehouse → Retail -->
+        <div class="connect-flow" data-reveal>
+          <div class="flow-node">
+            <div class="cube-wrap" aria-hidden="true">
+              <div class="cube">
+                <div class="face f-front"><svg viewBox="0 0 32 32"><path d="M4 27V13l7 4.5V13l7 4.5V13l7 4.5V27H4z M8 27v-5h4v5 M17 27v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-back"><svg viewBox="0 0 32 32"><path d="M4 27V13l7 4.5V13l7 4.5V13l7 4.5V27H4z M8 27v-5h4v5 M17 27v-5h4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-right"></div>
+                <div class="face f-left"></div>
+                <div class="face f-top"></div>
+                <div class="face f-bottom"></div>
+              </div>
+            </div>
+            <span class="flow-title">Established manufacturers</span>
+            <span class="flow-sub">Global &amp; local FMCG brands entering or expanding in Egypt</span>
+          </div>
+
+          <svg class="flow-arrow" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+            <path d="M0 7h22m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="flow-node flow-node--hub">
+            <div class="cube-wrap" aria-hidden="true">
+              <div class="cube cube--hub">
+                <div class="face f-front"><svg viewBox="0 0 32 32"><path d="M3 27V12l13-6 13 6v15h-8v-8h-10v8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-back"><svg viewBox="0 0 32 32"><path d="M3 27V12l13-6 13 6v15h-8v-8h-10v8H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-right"></div>
+                <div class="face f-left"></div>
+                <div class="face f-top"></div>
+                <div class="face f-bottom"></div>
+              </div>
+            </div>
+            <span class="flow-hub-tag">ILLA — the middle line</span>
+            <span class="flow-title">The Distribution Brain</span>
+            <span class="flow-sub">One integrated system — data, visibility, planning and live tracking on every route to the shelf</span>
+          </div>
+
+          <svg class="flow-arrow" width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+            <path d="M0 7h22m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <div class="flow-node">
+            <div class="cube-wrap" aria-hidden="true">
+              <div class="cube cube--store">
+                <div class="face f-front"><svg viewBox="0 0 32 32"><path d="M4 12h24l-2.5 7h-19L4 12z M6.5 19v8h19v-8 M13 27v-8h6v8 M4 12 6 6h20l2 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-back"><svg viewBox="0 0 32 32"><path d="M4 12h24l-2.5 7h-19L4 12z M6.5 19v8h19v-8 M13 27v-8h6v8 M4 12 6 6h20l2 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+                <div class="face f-right"></div>
+                <div class="face f-left"></div>
+                <div class="face f-top"></div>
+                <div class="face f-bottom"></div>
+              </div>
+            </div>
+            <span class="flow-title">Retail &amp; customers</span>
+            <span class="flow-sub">Supermarkets, kiosks &amp; end consumers</span>
+          </div>
+        </div>
+
+        <!-- Trust line ABOVE the logos -->
+        <p class="marquee-label">Trusted by +180 clients</p>
+
+        <!-- Client logos — colored, bigger, auto-scrolls to the right, pauses on hover -->
+        <div class="logo-marquee" aria-label="Client logos">
+          <div class="marquee-track" id="marqueeTrack">
+          <div class="marquee-logo"><img src="assets/partners/partner-01.png" alt="Client logo 1" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-02.png" alt="Client logo 2" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-03.png" alt="Client logo 3" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-04.png" alt="Client logo 4" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-05.png" alt="Client logo 5" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-06.png" alt="Client logo 6" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-07.png" alt="Client logo 7" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-08.png" alt="Client logo 8" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-09.png" alt="Client logo 9" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-10.png" alt="Client logo 10" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-11.png" alt="Client logo 11" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-12.png" alt="Client logo 12" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-13.png" alt="Client logo 13" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-14.png" alt="Client logo 14" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-15.png" alt="Client logo 15" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-16.png" alt="Client logo 16" /></div>
+          <div class="marquee-logo"><img src="assets/partners/partner-17.png" alt="Client logo 17" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         PROBLEM — split: media left, copy right
+         ========================================================== -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="split">
+          <div class="split-media stack-media" data-reveal="left">
+            <div class="media-frame media-frame--11" data-tilt>
+              <img src="assets/photos/illa-012-problem.jpg" alt="ILLA operations" />
+            </div>
+            <img class="cluster-mini" src="assets/photos/illa-06-mini.jpg" alt="" />
+            <span class="float-chip float-chip--1">Boxing · Storage · Movement · Delivery</span>
+          </div>
+          <div class="split-copy" data-reveal>
+            <span class="kicker">Who we are</span>
+            <h2 class="section-title">A distribution partner — not a wholesaler</h2>
+            <div class="section-rule" style="margin-left:0"></div>
+            <p>
+              Traditional distributors buy stock and wait for it to sell. ILLA
+              actively pushes and sells your products — a strategic partner that
+              owns your go-to-market across Egypt, shelf by shelf, store by store.
+            </p>
+            <p class="punch-line">We never carry a competing brand in your territory.</p>
+            <p>
+              No internal competition, no channel conflict — your price tier and
+              pack level stay protected everywhere we operate. That is
+              Distribution&nbsp;2.0: partner, not trader; coverage, not just cargo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         PRODUCT — heading + copy + dashboard mockup
+         ========================================================== -->
+    <section class="section" id="product">
+      <div class="container">
+        <div class="section-head section-head--left" data-reveal>
+          <span class="kicker">Distribution 2.0 — the technology</span>
+          <h2 class="section-title">
+            <span class="line">The distribution</span>
+            <span class="line line--accent">brain.</span>
+          </h2>
+        </div>
+
+        <div class="split" style="margin-top:3rem">
+          <div class="split-copy" data-reveal>
+            <p>
+              ILLA runs on an integrated distribution system — data, visibility,
+              planning and live tracking across every van, warehouse and route.
+              Decisions are computed, not guessed: the optimal stock, the optimal
+              route, the optimal visit — every day, everywhere.
+            </p>
+            <div class="integration-note">
+              Connects with your ERP, sales force and retail network — full
+              transparency from first stock to final shelf.
+            </div>
+          </div>
+
+          <!-- Product UI mockup placeholder -->
+          <div class="split-media dash-wrap stack-media" data-reveal="right">
+            <i class="dash-glow" aria-hidden="true"></i>
+            <div class="dash-mockup" data-tilt aria-label="Product dashboard mockup placeholder">
+              <div class="dash-titlebar">
+                <div class="dash-titlebar-dots"><i></i><i></i><i></i></div>
+                <span class="dash-titlebar-title">Dashboard title</span>
+                <span class="case-pill" style="font-size:.55rem">Action</span>
+              </div>
+              <div class="dash-body">
+                <div class="dash-side" aria-hidden="true">
+                  <div class="skeleton" style="width:80%"></div>
+                  <div class="skeleton" style="width:60%"></div>
+                  <div class="skeleton" style="width:90%"></div>
+                  <div class="skeleton" style="width:50%"></div>
+                </div>
+                <div class="dash-gantt" aria-hidden="true">
+                  <div class="gantt-row">
+                    <div class="gantt-bar gantt-bar--accent" style="grid-column:1/3"></div>
+                    <div class="gantt-bar gantt-bar--soft" style="grid-column:3/5"></div>
+                    <div class="gantt-bar gantt-bar--muted" style="grid-column:5/7"></div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar gantt-bar--muted" style="grid-column:1/2"></div>
+                    <div class="gantt-bar gantt-bar--blue" style="grid-column:2/6"></div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar gantt-bar--wine" style="grid-column:2/4"></div>
+                    <div class="gantt-bar gantt-bar--accent" style="grid-column:4/6"></div>
+                    <div class="gantt-bar gantt-bar--muted" style="grid-column:6/7"></div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar gantt-bar--muted" style="grid-column:1/4"></div>
+                    <div class="gantt-bar gantt-bar--soft" style="grid-column:4/5"></div>
+                  </div>
+                  <div class="gantt-row">
+                    <div class="gantt-bar gantt-bar--soft" style="grid-column:1/2"></div>
+                    <div class="gantt-bar gantt-bar--accent" style="grid-column:2/5"></div>
+                    <div class="gantt-bar gantt-bar--muted" style="grid-column:5/6"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="dash-legend">
+                <span class="legend-chip">Legend A</span>
+                <span class="legend-chip legend-chip--blue">Legend B</span>
+                <span class="legend-chip legend-chip--wine">Legend C</span>
+                <span class="legend-chip legend-chip--muted">Legend D</span>
+              </div>
+            </div>
+            <span class="float-chip float-chip--2 dash-chip">
+              <svg class="chip-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h12v9H2z M2 5.5h12 M5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+              Live operations dashboard
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         OMNICHANNEL SALES — four channels, Cash Van highlighted
+         ========================================================== -->
+    <section class="section" id="channels">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Omnichannel sales</span>
+          <h2 class="section-title">Four channels. One push.</h2>
+          <div class="section-rule"></div>
+          <p class="section-sub">
+            Every ILLA channel feeds the same Distribution Brain — reaching every
+            retailer, every day, through the way that sells best.
+          </p>
+        </div>
+
+        <div class="channels-grid">
+          <!-- Cash Van — key differentiator -->
+          <article class="channel-card channel-card--key" data-reveal style="--reveal-delay:0ms">
+            <span class="channel-badge">Key differentiator</span>
+            <svg class="channel-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="15" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M17 11h6.5l4 4.5V21h-4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="23.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="23" cy="23.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="channel-tag">Push</span>
+            <h3 class="channel-title">Cash Van</h3>
+            <p class="channel-desc">
+              Reps visit retailers daily with stock on the van — selling
+              face-to-face, shelf by shelf. Our biggest differentiator.
+            </p>
+          </article>
+
+          <article class="channel-card" data-reveal style="--reveal-delay:90ms">
+            <svg class="channel-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="18" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 8h10M9 12h10M9 16h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M24 20l4 4-7 5-3-1 1-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span class="channel-tag">Pull</span>
+            <h3 class="channel-title">Pre-sell</h3>
+            <p class="channel-desc">
+              Orders captured on route today — fulfilled by tomorrow's
+              scheduled delivery.
+            </p>
+          </article>
+
+          <article class="channel-card" data-reveal style="--reveal-delay:180ms">
+            <svg class="channel-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 13v-2a8 8 0 0 1 16 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="13" width="5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="22" y="13" width="5" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M27 21v3a4 4 0 0 1-4 4h-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="channel-tag">Reach</span>
+            <h3 class="channel-title">Telesales</h3>
+            <p class="channel-desc">
+              A dedicated team selling to the traditional trade by phone —
+              coverage beyond the van routes.
+            </p>
+          </article>
+
+          <article class="channel-card" data-reveal style="--reveal-delay:270ms">
+            <svg class="channel-ico" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 27h10M16 23v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9 15l4 4 8-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="channel-tag">Digital</span>
+            <h3 class="channel-title">Online Platform</h3>
+            <p class="channel-desc">
+              Retailers order directly from ILLA's platform — 24/7, with live
+              availability from the Distribution Brain.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         STATS — two-tone statement + stat card groups
+         ========================================================== -->
+    <section class="section" id="proof">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <h2 class="section-title">
+            <span class="line">Statement line one.</span>
+            <span class="line line--accent">Accent line two.</span>
+          </h2>
+        </div>
+
+        <div class="stats-group" data-reveal>
+          <span class="kicker" style="display:block;text-align:center">Stats group label 01</span>
+          <div class="stats-grid stats-grid--pair" style="margin-inline:auto">
+            <div class="stat-card">
+              <span class="stat-value"><span data-count="44">0</span><span class="suffix">+</span></span>
+              <span class="stat-label">Stat label 01</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value"><span data-count="1">0</span><span class="suffix"></span></span>
+              <span class="stat-label">Stat label 02</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-group" data-reveal>
+          <span class="kicker" style="display:block;text-align:center">Stats group label 02</span>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-value"><span data-count="74">0</span><span class="suffix">+</span></span>
+              <span class="stat-label">Stat label 03</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value"><span data-count="19">0</span><span class="suffix">+</span></span>
+              <span class="stat-label">Stat label 04</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value"><span data-count="7">0</span><span class="suffix">+</span></span>
+              <span class="stat-label">Stat label 05</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SUITES — 4 numbered cards
+         ========================================================== -->
+    <section class="section" id="suites">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Kicker label</span>
+          <h2 class="section-title">Grid heading</h2>
+          <div class="section-rule"></div>
+          <p class="section-sub">
+            Subtitle placeholder — one sentence describing what this group of
+            four cards represents.
+          </p>
+        </div>
+
+        <div class="suites-grid">
+          <!-- Card template ×4 -->
+          <article class="suite-card" data-reveal style="--reveal-delay:0ms">
+            <span class="suite-num">01</span>
+            <div class="ph suite-icon"><span style="font-size:.5rem">Icon</span></div>
+            <h3 class="suite-title">Card title 01</h3>
+            <p class="suite-desc">
+              Card body placeholder — one or two sentences ending in the guiding
+              question this card answers.
+            </p>
+            <a class="suite-link" href="#">Card link <span class="arrow">→</span></a>
+          </article>
+
+          <article class="suite-card" data-reveal style="--reveal-delay:100ms">
+            <span class="suite-num">02</span>
+            <div class="ph suite-icon"><span style="font-size:.5rem">Icon</span></div>
+            <h3 class="suite-title">Card title 02</h3>
+            <p class="suite-desc">
+              Card body placeholder — one or two sentences ending in the guiding
+              question this card answers.
+            </p>
+            <a class="suite-link" href="#">Card link <span class="arrow">→</span></a>
+          </article>
+
+          <article class="suite-card" data-reveal style="--reveal-delay:200ms">
+            <span class="suite-num">03</span>
+            <div class="ph suite-icon"><span style="font-size:.5rem">Icon</span></div>
+            <h3 class="suite-title">Card title 03</h3>
+            <p class="suite-desc">
+              Card body placeholder — one or two sentences ending in the guiding
+              question this card answers.
+            </p>
+            <a class="suite-link" href="#">Card link <span class="arrow">→</span></a>
+          </article>
+
+          <article class="suite-card" data-reveal style="--reveal-delay:300ms">
+            <span class="suite-num">04</span>
+            <div class="ph suite-icon"><span style="font-size:.5rem">Icon</span></div>
+            <h3 class="suite-title">Card title 04</h3>
+            <p class="suite-desc">
+              Card body placeholder — one or two sentences ending in the guiding
+              question this card answers.
+            </p>
+            <a class="suite-link" href="#">Card link <span class="arrow">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CASE STUDIES — 3 media cards + centered CTA
+         ========================================================== -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="kicker">Kicker label</span>
+          <h2 class="section-title">Grid heading</h2>
+          <div class="section-rule"></div>
+          <p class="section-sub">Subtitle placeholder — one supporting sentence.</p>
+        </div>
+
+        <div class="cases-grid">
+          <!-- Card template ×3 -->
+          <article class="case-card" data-reveal style="--reveal-delay:0ms">
+            <div class="case-media"><img src="assets/photos/illa-01-case.jpg" alt="" /></div>
+            <div class="case-body">
+              <span class="case-pill">Category 01</span>
+              <h3 class="case-title">Case study headline placeholder one</h3>
+              <p class="case-desc">
+                Short excerpt placeholder — one or two lines describing the
+                outcome of this case.
+              </p>
+            </div>
+          </article>
+
+          <article class="case-card" data-reveal style="--reveal-delay:100ms">
+            <div class="case-media"><img src="assets/photos/illa-016-case.jpg" alt="" /></div>
+            <div class="case-body">
+              <span class="case-pill case-pill--blue">Category 02</span>
+              <h3 class="case-title">Case study headline placeholder two</h3>
+              <p class="case-desc">
+                Short excerpt placeholder — one or two lines describing the
+                outcome of this case.
+              </p>
+            </div>
+          </article>
+
+          <article class="case-card" data-reveal style="--reveal-delay:200ms">
+            <div class="case-media"><img src="assets/photos/illa-03-case.jpg" alt="" /></div>
+            <div class="case-body">
+              <span class="case-pill case-pill--wine">Category 03</span>
+              <h3 class="case-title">Case study headline placeholder three</h3>
+              <p class="case-desc">
+                Short excerpt placeholder — one or two lines describing the
+                outcome of this case.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <div class="cases-more" data-reveal>
+          <a class="btn btn--primary" href="#">Secondary CTA ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         CTA BANNER
+         ========================================================== -->
+    <section class="section" id="resources" style="padding-bottom:2rem">
+      <div class="container">
+        <div class="cta-banner" data-reveal="zoom">
+          <div class="bg-arc--cta" aria-hidden="true"></div>
+          <h2 class="cta-title">Big CTA statement goes here</h2>
+          <div class="section-rule"></div>
+          <a class="btn btn--primary" href="#contact">Book an appointment ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================
+       FOOTER
+       ========================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#hero">
+          <img class="brand-logo brand-logo--dark" src="assets/lockup-dark.png" alt="ILLA" />
+          <img class="brand-logo brand-logo--light" src="assets/lockup-primary.png" alt="ILLA" />
+          <span class="brand-tagline">Trucking Became a Click Away</span>
+        </a>
+        <p>The unseen structure that keeps goods moving smoothly, safely, and on time — from warehouses to ports to final handover.</p>
+        <div class="footer-social">
+          <a href="https://web.facebook.com/ILLA.Services" target="_blank" rel="noopener" aria-label="ILLA on Facebook">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="12" rx="2" fill="none" stroke="currentColor"/></svg>
+          </a>
+          <a href="https://www.instagram.com/illaeg" target="_blank" rel="noopener" aria-label="ILLA on Instagram">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="none" stroke="currentColor"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/illa-for-transportation-solutions" target="_blank" rel="noopener" aria-label="ILLA on LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><polygon points="7,1 13,12 1,12" fill="none" stroke="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <nav class="footer-col" aria-label="Company">
+        <h4 class="footer-heading">Company</h4>
+        <ul>
+          <li><a href="https://illatrucking.com/services" target="_blank" rel="noopener">Services</a></li>
+          <li><a href="https://illatrucking.com/shipper" target="_blank" rel="noopener">Shipper</a></li>
+          <li><a href="https://illatrucking.com/drivers" target="_blank" rel="noopener">Driver</a></li>
+          <li><a href="https://illa.zohorecruit.com/jobs/Careers" target="_blank" rel="noopener">Careers</a></li>
+          <li><a href="https://illatrucking.com/contact" target="_blank" rel="noopener">Contact us</a></li>
+          <li><a href="https://illatrucking.com/privacy" target="_blank" rel="noopener">Privacy Policy</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Services">
+        <h4 class="footer-heading">Services</h4>
+        <ul>
+          <li><a href="https://illatrucking.com/services" target="_blank" rel="noopener">Domestic &amp; Distribution</a></li>
+          <li><a href="https://illatrucking.com/services" target="_blank" rel="noopener">Ocean Freight</a></li>
+          <li><a href="https://illatrucking.com/services" target="_blank" rel="noopener">International Land Freight</a></li>
+          <li><a href="https://illatrucking.com/services" target="_blank" rel="noopener">Warehousing</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h4 class="footer-heading">Contact</h4>
+        <ul class="footer-contact">
+          <li>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15c3-3.5 5-5.8 5-8.5a5 5 0 1 0-10 0C3 9.2 5 11.5 8 15zm0-8a1.6 1.6 0 1 1 0-3.2A1.6 1.6 0 0 1 8 7z" fill="none" stroke="currentColor"/></svg>
+            <span>14 Abd-Elhamid Lotfy, Mohandessin Ad Doqi, Giza, Egypt</span>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="1.5" fill="none" stroke="currentColor"/><path d="M2 4l6 5 6-5" fill="none" stroke="currentColor"/></svg>
+            <a href="mailto:info@illatrucking.com">info@illatrucking.com</a>
+          </li>
+          <li>
+            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3l1.5 4L6 8a8 8 0 0 0 4 4l2-1.5L14 12v3h-1A11 11 0 0 1 3 3V2z" fill="none" stroke="currentColor"/></svg>
+            <a href="tel:+20237600085">+20 2 3760 0085</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© 2026 ILLA for Transportation Solutions. All rights reserved.</span>
+      <span>Trucking Became a Click Away</span>
+    </div>
+  </footer>
+
+  <!-- ==========================================================
+       BACK TO TOP — progress ring
+       ========================================================== -->
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="ring-track" cx="24" cy="24" r="21" fill="none" stroke-width="2"/>
+      <circle class="ring-fill" id="toTopRing" cx="24" cy="24" r="21" fill="none" stroke-width="2"
+              stroke-dasharray="131.9" stroke-dashoffset="131.9" stroke-linecap="round"/>
+    </svg>
+    <svg class="arrow-up" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M7 12V2M2.5 6.5 7 2l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
