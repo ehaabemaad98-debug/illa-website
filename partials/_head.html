@@ -1,0 +1,26 @@
+  <!-- Shared head: icons, fonts, stylesheet, site script, theme restore -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Brand fallbacks until the licensed Kinetika / Montserrat Arabic
+       files are dropped into fonts/ (see the @font-face notes in styles.css) -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="script.js"></script>
+  <script>
+    document.documentElement.classList.add("js");
+    // Light is the default theme; dark is opt-in and remembered.
+    try {
+      if (localStorage.getItem("illa-theme") === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+      }
+    } catch (e) { /* storage unavailable */ }
+    // script.js raises "js-ready" once it runs. If it never does, undo the
+    // js-gated hidden states so no content stays invisible.
+    window.setTimeout(function () {
+      if (!document.documentElement.classList.contains("js-ready")) {
+        document.documentElement.classList.remove("js");
+      }
+    }, 3000);
+  </script>

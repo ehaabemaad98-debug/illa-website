@@ -1,0 +1,52 @@
+  <!-- ==========================================================
+       INTRO LOADER — container doors / progress / skip (home page only)
+       ========================================================== -->
+  <div class="intro" id="intro" role="dialog" aria-label="Intro" hidden>
+    <div class="intro-door intro-door--left" aria-hidden="true">
+      <i class="door-hinge door-hinge--tl"></i>
+      <i class="door-hinge door-hinge--bl"></i>
+      <i class="door-rod"></i>
+    </div>
+    <div class="intro-door intro-door--right" aria-hidden="true">
+      <i class="door-hinge door-hinge--tr"></i>
+      <i class="door-hinge door-hinge--br"></i>
+      <i class="door-rod"></i>
+    </div>
+    <div class="intro-seam" aria-hidden="true"></div>
+
+    <div class="intro-stage">
+      <!-- ILLA emblem (from the brand manual), spins slowly -->
+      <img class="intro-mark" src="assets/emblem-red.png" alt="" width="64" height="59" />
+      <div class="intro-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="introProgress">
+        <div class="intro-progress-bar" id="introProgressBar"></div>
+      </div>
+      <div class="intro-meta">
+        <span class="intro-status" id="introStatus">Loading cargo</span>
+        <span id="introValue">0%</span>
+      </div>
+    </div>
+
+    <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+    <div class="intro-flash" aria-hidden="true"></div>
+  </div>
+  <script>
+    (function () {
+      /* The intro only appears when this script runs, so a page without
+         JavaScript can never be locked behind it. It plays once per session. */
+      var intro = document.getElementById("intro");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var seen = false;
+      try { seen = sessionStorage.getItem("illa-intro") === "seen"; } catch (e) {}
+      if (reduce || seen) { intro.parentNode.removeChild(intro); return; }
+      try { sessionStorage.setItem("illa-intro", "seen"); } catch (e) {}
+      intro.hidden = false;
+      document.body.classList.add("is-intro-locked");
+      // Safety: never trap the visitor if script.js fails to release the doors.
+      window.setTimeout(function () {
+        if (intro.parentNode) {
+          intro.parentNode.removeChild(intro);
+          document.body.classList.remove("is-intro-locked");
+        }
+      }, 4000);
+    })();
+  </script>
