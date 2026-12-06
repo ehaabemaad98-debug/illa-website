@@ -9,7 +9,7 @@ import { defineConfig } from "vite";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const partialsDir = resolve(root, "partials");
-const pages = ["index", "services", "technology", "frontdoor", "about", "careers", "contact"];
+const pages = ["index", "services", "technology", "about", "careers", "contact"];
 
 function inlinePartials() {
   return {
